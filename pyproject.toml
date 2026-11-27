@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cleandeploy"
+version = "0.1.0"
+description = "CleanDeploy: Android TV launcher installer for CleanYourTV"
+readme = "README.md"
+requires-python = ">=3.9"
+# Pinned to the versions upstream CleanYourTV pins in tools/requirements.txt (commit 7b7666a).
+dependencies = [
+    "adb-shell==0.4.4",
+    "rsa==4.9.1",
+    "cryptography>=46.0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+cleandeploy = "cleandeploy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

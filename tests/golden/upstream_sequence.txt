@@ -1,0 +1,8 @@
+pm install -r /data/local/tmp/tvhome.apk; rm -f /data/local/tmp/tvhome.apk
+s=$(settings get secure enabled_accessibility_services); a=$(settings get secure accessibility_enabled); am force-stop com.gathin.tvhome; case "$s" in *com.gathin.tvhome*) settings put secure enabled_accessibility_services ""; settings put secure enabled_accessibility_services "$s"; settings put secure accessibility_enabled "$a" ;; esac
+am start -W -a android.intent.action.MAIN -c android.intent.category.HOME -n com.gathin.tvhome/.MainActivity
+pm grant com.gathin.tvhome android.permission.ACCESS_FINE_LOCATION 2>/dev/null; echo location-granted
+cmd package compile -m speed -f com.gathin.tvhome
+pm disable-user --user 0 {STOCK_LAUNCHER}
+cmd package set-home-activity --user 0 com.gathin.tvhome/.MainActivity
+cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
